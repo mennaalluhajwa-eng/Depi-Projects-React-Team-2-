@@ -1,0 +1,25 @@
+{
+  "name": "clarity",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Clarity: personalize reading with accessible text, focus tools, audio, and AI-powered explanations.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "lucide-react": "^1.91.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.0",
+    "vite": "^8.1.7",
+    "vite-plugin-static-copy": "4.1.1"
+  }
+}
