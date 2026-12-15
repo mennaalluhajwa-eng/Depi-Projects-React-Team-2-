@@ -21,14 +21,16 @@ const focusShape = {
 };
 
 const preferencesShape = {
-  theme: z.enum(["light", "dark", "contrast", "xcontrast"]),
+  theme: z.enum(["light", "sepia", "dark", "contrast", "xcontrast"]),
+  contrastMode: z.enum(["normal", "high"]).optional(),
   colorMode: z.enum(["default", "protanopia", "deuteranopia", "tritanopia"]),
   brightness: z.number().min(60).max(120),
   fontSize: z.number().min(14).max(36),
   lineHeight: z.number().min(1.2).max(2.6),
   letterSpacing: z.number().min(0).max(0.2),
+  readingWidth: z.number().min(40).max(110).optional(),
   uiScale: z.number().min(90).max(150),
-  fontFamily: z.enum(["default", "atkinson", "serif"]),
+  fontFamily: z.enum(["default", "atkinson", "serif", "inter", "arabic"]),
   largerButtons: z.boolean(),
   simplified: z.boolean(),
   readingSpeed: readingSpeedSchema,
@@ -46,11 +48,13 @@ const preferencesCompleteSchema = z
 const preferencesPartialSchema = z
   .object({
     theme: preferencesShape.theme.optional(),
+    contrastMode: preferencesShape.contrastMode,
     colorMode: preferencesShape.colorMode.optional(),
     brightness: preferencesShape.brightness.optional(),
     fontSize: preferencesShape.fontSize.optional(),
     lineHeight: preferencesShape.lineHeight.optional(),
     letterSpacing: preferencesShape.letterSpacing.optional(),
+    readingWidth: preferencesShape.readingWidth,
     uiScale: preferencesShape.uiScale.optional(),
     fontFamily: preferencesShape.fontFamily.optional(),
     largerButtons: preferencesShape.largerButtons.optional(),

@@ -1,0 +1,218 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--surface-canvas);
+  color: var(--text-body);
+}
+
+.shell-mobile-bar {
+  display: none;
+}
+
+.shell-sidebar {
+  width: 264px;
+  flex-shrink: 0;
+  background-color: var(--surface-paper);
+  border-inline-end: 1px solid var(--border-subtle);
+  padding: 1.5rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 30;
+}
+
+.shell-brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-primary);
+  text-align: start;
+  width: 100%;
+}
+
+.shell-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shell-brand-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.shell-brand-role {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shell-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 1.75rem;
+}
+
+.shell-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.shell-nav-link:hover {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+}
+
+.shell-nav-link.active {
+  background-color: var(--surface-tinted);
+  color: var(--text-primary);
+  box-shadow: inset 3px 0 0 var(--accent-primary);
+}
+
+html[dir='rtl'] .shell-nav-link.active {
+  box-shadow: inset -3px 0 0 var(--accent-primary);
+}
+
+.shell-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.shell-quick-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.shell-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.shell-pill-btn:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--surface-tinted);
+}
+
+.shell-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.shell-main {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 1220px;
+  margin-inline: auto;
+}
+
+.shell-page-header {
+  margin-bottom: 1.75rem;
+}
+
+.shell-page-subtitle {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  max-width: 66ch;
+  margin-bottom: 0;
+}
+
+.shell-backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .shell-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background-color: var(--surface-paper);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .shell-mobile-bar .shell-brand-btn {
+    width: auto;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .shell-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .shell-sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: -290px;
+    height: 100vh;
+    transition: inset-inline-start var(--transition-slow);
+    z-index: 50;
+  }
+
+  .shell-sidebar.open {
+    inset-inline-start: 0;
+    box-shadow: var(--shadow-card);
+  }
+
+  .shell-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 28, 25, 0.45);
+    z-index: 45;
+  }
+}

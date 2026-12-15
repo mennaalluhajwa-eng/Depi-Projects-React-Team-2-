@@ -2,11 +2,13 @@ const mongoose = require("mongoose");
 
 const DEFAULT_PREFERENCES = {
   theme: "light",
+  contrastMode: "normal",
   colorMode: "default",
   brightness: 100,
   fontSize: 19,
   lineHeight: 1.8,
   letterSpacing: 0,
+  readingWidth: 68,
   uiScale: 100,
   fontFamily: "default",
   largerButtons: false,
@@ -49,8 +51,13 @@ const preferencesSchema = new mongoose.Schema(
   {
     theme: {
       type: String,
-      enum: ["light", "dark", "contrast", "xcontrast"],
+      enum: ["light", "sepia", "dark", "contrast", "xcontrast"],
       default: DEFAULT_PREFERENCES.theme,
+    },
+    contrastMode: {
+      type: String,
+      enum: ["normal", "high"],
+      default: DEFAULT_PREFERENCES.contrastMode,
     },
     colorMode: {
       type: String,
@@ -81,6 +88,12 @@ const preferencesSchema = new mongoose.Schema(
       max: 0.2,
       default: DEFAULT_PREFERENCES.letterSpacing,
     },
+    readingWidth: {
+      type: Number,
+      min: 40,
+      max: 110,
+      default: DEFAULT_PREFERENCES.readingWidth,
+    },
     uiScale: {
       type: Number,
       min: 90,
@@ -89,7 +102,7 @@ const preferencesSchema = new mongoose.Schema(
     },
     fontFamily: {
       type: String,
-      enum: ["default", "atkinson", "serif"],
+      enum: ["default", "atkinson", "serif", "inter", "arabic"],
       default: DEFAULT_PREFERENCES.fontFamily,
     },
     largerButtons: {

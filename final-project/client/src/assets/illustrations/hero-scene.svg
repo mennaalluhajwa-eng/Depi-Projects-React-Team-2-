@@ -1,0 +1,69 @@
+<svg viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cozy reading corner with an arched window, books, warm mug, plants, and a sleeping cat">
+  <defs>
+    <linearGradient id="wallWash" x1="0" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F4ED"/>
+      <stop offset="100%" stop-color="#EFE8D7"/>
+    </linearGradient>
+    <linearGradient id="windowSky" x1="400" y1="54" x2="400" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCE7DD"/>
+      <stop offset="65%" stop-color="#EBF2EC"/>
+      <stop offset="100%" stop-color="#F6F4ED"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="410" y1="80" x2="260" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#E9DFC9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" rx="28" fill="url(#wallWash)"/>
+
+  <!-- Arched Window -->
+  <path d="M270 330V185C270 113.203 328.203 55 400 55C471.797 55 530 113.203 530 185V330H270Z" fill="url(#windowSky)" stroke="#243B35" stroke-width="3"/>
+  <path d="M292 330C325 292 365 280 412 296C456 310 495 290 528 270V330H292Z" fill="#DCE7DD"/>
+  <circle cx="448" cy="128" r="24" fill="#E9DFC9"/>
+  <line x1="400" y1="56" x2="400" y2="330" stroke="#243B35" stroke-width="2.5"/>
+  <line x1="270" y1="218" x2="530" y2="218" stroke="#243B35" stroke-width="2.5"/>
+  <path d="M254 330H546" stroke="#243B35" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Sunlight Beam -->
+  <polygon points="274,170 526,170 620,440 160,440" fill="url(#sunBeam)"/>
+
+  <!-- Desk Surface -->
+  <path d="M88 390H712" stroke="#243B35" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="108" y="392" width="584" height="24" rx="8" fill="#E9DFC9"/>
+
+  <!-- Left Books Stack & Potted Botanical -->
+  <rect x="130" y="362" width="112" height="26" rx="5" fill="#477C73"/>
+  <line x1="146" y1="375" x2="224" y2="375" stroke="#DCE7DD" stroke-width="2" stroke-linecap="round"/>
+  <rect x="142" y="338" width="94" height="24" rx="5" fill="#C9785D"/>
+  <rect x="155" y="318" width="76" height="20" rx="4" fill="#243B35"/>
+
+  <!-- Potted Plant -->
+  <path d="M604 338H662L653 390H613L604 338Z" fill="#C9785D" stroke="#243B35" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M633 338C633 298 612 268 594 256C618 260 634 282 636 318" fill="#477C73"/>
+  <path d="M633 338C635 292 658 258 682 246C672 276 654 304 636 332" fill="#477C73"/>
+  <path d="M633 338C626 286 636 244 644 224C652 248 648 292 638 336" fill="#243B35"/>
+  <circle cx="598" cy="284" r="7" fill="#E9DFC9" stroke="#C9785D" stroke-width="2"/>
+  <circle cx="672" cy="272" r="6" fill="#FFFFFF" stroke="#C9785D" stroke-width="2"/>
+
+  <!-- Open Book & Notebook -->
+  <path d="M294 342C332 328 368 332 396 348C424 332 460 328 498 342V388C460 376 424 378 396 390C368 378 332 376 294 388V342Z" fill="#FFFFFF" stroke="#243B35" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="396" y1="348" x2="396" y2="390" stroke="#477C73" stroke-width="2"/>
+  <path d="M316 355H372M316 367H366M420 355H474M420 367H466" stroke="#477C73" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Warm Ceramic Mug -->
+  <path d="M518 352H562V376C562 384.837 554.837 390 546 390H534C525.163 390 518 384.837 518 376V352Z" fill="#C9785D" stroke="#243B35" stroke-width="2.2"/>
+  <path d="M562 358C572 358 575 372 562 376" stroke="#243B35" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M532 342C528 332 538 326 534 316" stroke="#477C73" stroke-width="2" stroke-linecap="round"/>
+  <path d="M546 340C542 330 552 322 548 312" stroke="#477C73" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Friendly Sleeping Cat -->
+  <g transform="translate(174, 294)">
+    <path d="M18 24C8 24 0 16 2 8C4 -2 18 -6 28 2C38 -8 54 -4 62 8C68 18 62 24 46 24H18Z" fill="#E9DFC9" stroke="#243B35" stroke-width="2.2"/>
+    <circle cx="20" cy="8" r="13" fill="#E9DFC9" stroke="#243B35" stroke-width="2.2"/>
+    <path d="M11 -2L13 -12L21 -4" fill="#C9785D" stroke="#243B35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M23 -4L29 -12L31 -1" fill="#C9785D" stroke="#243B35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 8C16 10 18 10 20 8M23 8C25 10 27 10 29 8" stroke="#243B35" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M58 18C74 18 82 10 76 4" stroke="#243B35" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>
