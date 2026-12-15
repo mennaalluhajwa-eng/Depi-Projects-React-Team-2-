@@ -87,7 +87,7 @@ export const DocumentContextProvider = ({ children }) => {
       pageCount: doc.pageCount || (doc.pages ? doc.pages.length : 1),
       wordCount: doc.wordCount ?? countWords(content),
       readingMinutes: doc.readingMinutes ?? estimateReadingMinutes(content),
-      language: doc.language || detectTextDirection(content) === 'rtl' ? 'ar' : 'en',
+      language: doc.language || (detectTextDirection(content) === 'rtl' ? 'ar' : 'en'),
       hasBinary: Boolean(doc.hasBinary),
       sourceUrl: doc.sourceUrl || '',
       isSample: Boolean(doc.isSample),
