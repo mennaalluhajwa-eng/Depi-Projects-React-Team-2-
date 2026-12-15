@@ -1,0 +1,208 @@
+:root {
+  /* Core Whimsical Editorial Palette */
+  --warm-ivory: #F6F4ED;
+  --deep-forest: #243B35;
+  --soft-sage: #DCE7DD;
+  --muted-teal: #477C73;
+  --warm-terracotta: #C9785D;
+  --soft-sand: #E9DFC9;
+  --pure-white: #FFFFFF;
+  --charcoal: #292F2D;
+
+  /* Semantic Surface & Text Tokens */
+  --surface-canvas: #F6F4ED;
+  --surface-paper: #FDFCF8;
+  --surface-elevated: #FFFFFF;
+  --surface-tinted: #DCE7DD;
+  --surface-sand: #E9DFC9;
+  --surface-muted: #EFECE2;
+
+  --text-primary: #243B35;
+  --text-body: #292F2D;
+  --text-muted: #4C635D;
+  --text-on-accent: #FFFFFF;
+
+  --border-subtle: rgba(36, 59, 53, 0.12);
+  --border-strong: rgba(71, 124, 115, 0.35);
+  --focus-ring: #477C73;
+  --accent-primary: #477C73;
+  --accent-primary-hover: #38665E;
+  --accent-warm: #A45137;
+  --accent-warm-hover: #8C412A;
+  --danger-text: #9E3B2E;
+  --danger-bg: #FCECE9;
+  --success-text: #275A4E;
+  --success-bg: #E2F0E8;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px rgba(36, 59, 53, 0.06);
+  --shadow-card: 0 10px 30px rgba(36, 59, 53, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(71, 124, 115, 0.25);
+
+  /* Typography */
+  --font-main: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', 'Manrope', system-ui, sans-serif;
+  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-arabic: 'Noto Sans Arabic', 'Manrope', Tahoma, sans-serif;
+  --font-legible: Verdana, 'Trebuchet MS', 'Manrope', sans-serif;
+  --line-height-body: 1.65;
+  --line-height-heading: 1.25;
+
+  /* Spacing & Layout */
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transition-fast: 0.18s ease;
+  --transition-slow: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Warm Sepia Reading Surface Mode */
+body.sepia-mode {
+  --warm-ivory: #EFE6D3;
+  --soft-sage: #E2D7BE;
+  --soft-sand: #E6DAC0;
+  --pure-white: #F7F1E3;
+  --surface-canvas: #EFE6D3;
+  --surface-paper: #F7F1E3;
+  --surface-elevated: #FAF6EC;
+  --surface-tinted: #E4DAC4;
+  --surface-muted: #E9DFC9;
+  --text-primary: #2B332E;
+  --text-body: #2F3430;
+  --text-muted: #555E58;
+}
+
+/* Dark Mode Tokens */
+body.dark-mode {
+  --warm-ivory: #1A1C19;
+  --deep-forest: #E8ECE7;
+  --soft-sage: #252B27;
+  --muted-teal: #7FC2B7;
+  --warm-terracotta: #E09A82;
+  --soft-sand: #313530;
+  --pure-white: #222623;
+  --charcoal: #ECEEEB;
+
+  --surface-canvas: #181B18;
+  --surface-paper: #202421;
+  --surface-elevated: #252A27;
+  --surface-tinted: #2A322E;
+  --surface-sand: #323630;
+  --surface-muted: #2B302C;
+
+  --text-primary: #EDF1EC;
+  --text-body: #DFE4DF;
+  --text-muted: #A9B7B0;
+  --text-on-accent: #13221E;
+
+  --border-subtle: rgba(232, 236, 231, 0.14);
+  --border-strong: rgba(127, 194, 183, 0.42);
+  --focus-ring: #7FC2B7;
+  --accent-primary: #7FC2B7;
+  --accent-primary-hover: #96D2C8;
+  --accent-warm: #E09A82;
+  --accent-warm-hover: #EBA993;
+  --danger-text: #F2A89B;
+  --danger-bg: rgba(180, 62, 48, 0.24);
+  --success-text: #9ED6C1;
+  --success-bg: rgba(71, 124, 115, 0.25);
+
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+/* High Contrast Tokens (WCAG AAA clarity) */
+body.high-contrast {
+  --warm-ivory: #000000;
+  --deep-forest: #FFFFFF;
+  --soft-sage: #111111;
+  --muted-teal: #FFE600;
+  --warm-terracotta: #FFD166;
+  --soft-sand: #1A1A1A;
+  --pure-white: #000000;
+  --charcoal: #FFFFFF;
+
+  --surface-canvas: #000000;
+  --surface-paper: #000000;
+  --surface-elevated: #0A0A0A;
+  --surface-tinted: #141414;
+  --surface-sand: #1C1C1C;
+  --surface-muted: #141414;
+
+  --text-primary: #FFFFFF;
+  --text-body: #FFFFFF;
+  --text-muted: #F0F0F0;
+  --text-on-accent: #000000;
+
+  --border-subtle: #FFFFFF;
+  --border-strong: #FFE600;
+  --focus-ring: #FFE600;
+  --accent-primary: #FFE600;
+  --accent-primary-hover: #FFF066;
+  --accent-warm: #70E4FF;
+  --accent-warm-hover: #99ECFF;
+  --danger-text: #FF8A80;
+  --danger-bg: #2B0000;
+  --success-text: #80FFB3;
+  --success-bg: #002914;
+
+  --shadow-soft: none;
+  --shadow-card: none;
+}
+
+/* Color Vision Deficiency (CVD) Safe Modes */
+body.cvd-protanopia,
+body.cvd-deuteranopia {
+  /* Blue / Amber palette: avoids Red-Green confusion */
+  --accent-primary: #005AB5;
+  --accent-primary-hover: #004488;
+  --accent-warm: #B85D00;
+  --accent-warm-hover: #944A00;
+  --focus-ring: #005AB5;
+  --danger-text: #8A4300;
+  --danger-bg: #FFF1E0;
+  --success-text: #004488;
+  --success-bg: #E5F0FA;
+}
+
+body.cvd-tritanopia {
+  /* Crimson / Teal-Cyan palette: avoids Blue-Yellow confusion */
+  --accent-primary: #00727A;
+  --accent-primary-hover: #00575E;
+  --accent-warm: #A61C3C;
+  --accent-warm-hover: #85142E;
+  --focus-ring: #A61C3C;
+  --danger-text: #A61C3C;
+  --danger-bg: #FCE8ED;
+  --success-text: #00575E;
+  --success-bg: #E2F4F5;
+}
+
+/* Large Interactive Controls (Older Adults & Motor Accessibility) */
+body.large-controls .btn,
+body.large-controls .studio-tool-btn,
+body.large-controls .choice-chip,
+body.large-controls .view-tab-btn {
+  min-height: 52px;
+  font-size: 1.05rem;
+  padding-inline: 1.25rem;
+}
+
+/* Simplified Interface (ADHD & Reduced Cognitive Load) */
+body.simplified-ui .studio-doc-stats,
+body.simplified-ui .pane-badge,
+body.simplified-ui .control-hint {
+  display: none;
+}

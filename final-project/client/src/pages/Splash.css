@@ -1,0 +1,130 @@
+.splash-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at 50% 38%, var(--soft-sage) 0%, var(--surface-canvas) 62%);
+  overflow: hidden;
+  position: relative;
+  padding: 2rem;
+  transition: opacity 0.55s ease-in-out;
+}
+
+.splash-top-bar {
+  position: absolute;
+  top: 1.5rem;
+  inset-inline-end: 1.5rem;
+}
+
+.splash-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-paper);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.splash-content {
+  text-align: center;
+  max-width: 540px;
+}
+
+.splash-halo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+body.dark-mode .splash-halo {
+  background-color: rgba(37, 42, 39, 0.75);
+}
+
+.logo-symbol {
+  opacity: 0;
+  transform: scale(0.88);
+  animation: logoIn 0.9s forwards cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-name {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+  opacity: 0;
+  animation: fadeIn 0.8s 0.3s forwards;
+}
+
+.tagline {
+  font-size: clamp(1.02rem, 2vw, 1.22rem);
+  color: var(--accent-primary);
+  font-weight: 500;
+  opacity: 0;
+  margin-bottom: 0;
+}
+
+.stage-tagline .tagline,
+.stage-transition .tagline {
+  animation: fadeIn 0.7s forwards;
+}
+
+.splash-container.stage-transition {
+  opacity: 0;
+}
+
+.skip-intro {
+  position: absolute;
+  bottom: 2rem;
+  inset-inline-end: 2rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--surface-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.skip-intro:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--surface-tinted);
+}
+
+@keyframes logoIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-symbol,
+  .brand-name,
+  .tagline {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

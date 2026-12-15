@@ -1,0 +1,26 @@
+{
+  "name": "clarity-studio",
+  "version": "1.0.0",
+  "description": "An accessible, whimsical editorial digital reading platform and AI assistant",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd back && npm install && cd ../client && npm install",
+    "dev:server": "cd back && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "cd client && npm run build",
+    "start": "cd back && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "keywords": [
+    "accessibility",
+    "reading",
+    "editorial",
+    "ai-assistant",
+    "clarity-studio"
+  ],
+  "author": "Clarity Studio Team",
+  "license": "UNLICENSED"
+}

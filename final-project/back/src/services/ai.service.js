@@ -72,10 +72,7 @@ function buildPromptSpec(input) {
           "You are Clarity AI, an accessible reading assistant.",
           BASE_SECURITY_RULES,
           `Task: Translate ONLY <SELECTED_TEXT> accurately and naturally into ${targetName}. Put the translated text in 'text' and omit 'list'. Do not add unrelated commentary.`,
-          input.responseLanguage !== input.targetLanguage ? langRule : "",
-        ]
-          .filter(Boolean)
-          .join(" "),
+        ].join(" "),
         userPrompt: `<SELECTED_TEXT>\n${input.selectedText}\n</SELECTED_TEXT>`,
       };
     }
