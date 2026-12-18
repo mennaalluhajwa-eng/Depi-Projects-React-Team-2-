@@ -1,65 +1,79 @@
 # Clarity Studio
 
-Clarity Studio is an accessible, whimsical editorial digital reading application designed to help readers upload, customize, organize, and understand PDFs, text documents, and articles in a calm bilingual (English LTR / Arabic RTL) workspace.
+**Your Content. Your Way. Accessible to Everyone.**
 
-## Prerequisites
+Clarity Studio is a bilingual (**English LTR / Arabic RTL**) adaptive digital reading platform designed to make reading more comfortable, focused, and accessible for users with different visual, cognitive, and reading needs.
 
-- **Node.js** v20+ (verified on v24.22.0)
-- **npm** v10+
-- **MongoDB** (local instance or MongoDB Atlas URI targeting `clarity_studio`) for registered user accounts & saved preferences
-- **Google Gemini API key** (`GEMINI_API_KEY`) for Clarity AI Assistant
+Instead of forcing every reader to adapt to a rigid, bright white page, Clarity Studio lets each user shape the reading environment around their comfort—combining typography & contrast customization, focus tools, read-aloud support, PDF viewing, and an integrated AI reading companion.
 
-> **Guest Mode:** Client-side PDF rendering, PDF/TXT extraction, Reading Studio typography & focus tools, local document library (`localStorage` + IndexedDB), and EN/AR RTL layouts work without login.
+## Live Demo
+- **Frontend (Web App):** https://clarity-studio-nine.vercel.app
+- **Backend API Health Check:** https://clarity-studio-api.vercel.app/api/health
+
+> **Guest Mode:** Reading Studio customization, themes, color vision modes, focus tools, Arabic-safe Bionic Reading, browser Text-to-Speech, client-side PDF/TXT rendering (`PDF.js` + `IndexedDB`), and EN/AR RTL switching work immediately without creating an account.
+
+## Target Users
+- Readers with **low vision** or sensitivity to glare
+- Users with **Color Vision Deficiency** (Protanopia, Deuteranopia, Tritanopia)
+- Readers experiencing **dyslexia** or **attention/focus challenges**
+- **Older adults** who benefit from larger controls and a simplified UI
+- **Audio learners** who prefer listening alongside the text
+- **Bilingual Arabic & English** readers
+
+## Key Features
+- **Reading Comfort & Visual Customization:** Font size, line height, letter spacing, line width, brightness slider, and surface themes (**Warm Ivory**, **Soft Sand / Sepia**, **Calm Night / Dark**, **High Contrast**).
+- **Color Vision Deficiency Modes:** Dedicated **Protanopia**, **Deuteranopia**, and **Tritanopia** palettes without relying on color alone to convey state.
+- **Focus & Pacing Tools:** **Bionic Reading** (Arabic-safe—preserves cursive Arabic ligatures), **Focus Line**, **Reading Ruler**, **Paragraph Focus**, and **Dim Surroundings**.
+- **Accessibility Controls:** **Large Controls** mode, **Simplified UI**, keyboard navigation support, and responsive layouts across devices.
+- **Bilingual EN / AR Support:** Full interface translation and automatic **LTR / RTL** switching with **Noto Sans Arabic**, **Manrope**, and **Inter**.
+- **Read Aloud (TTS):** Browser **Web Speech API** playback with play/pause/resume/stop, speed control, paragraph navigation, and active-paragraph sync *(available voices depend on the user's browser/device)*.
+- **Document Upload & Viewing:** Drag-and-drop **PDF / TXT** upload, client-side text extraction via **PDF.js (`pdfjs-dist`)**, split-screen original vs. adapted view, page navigation, zoom, and local storage via **IndexedDB** *(document contents stay local in the browser; MongoDB stores user accounts and preferences)*.
+- **Clarity AI Companion (via Backend + Gemini API):** Summarize, Explain, Simplify, Key Points, Translate (EN ↔ AR), and Ask About Document.
+- **Accounts & Sync:** Register/login with JWT authentication and MongoDB Atlas preference sync, plus offline-friendly Guest Mode.
+
+## Visual Identity & Contrast
+Built with centralized CSS custom properties (`client/src/styles/tokens.css`) and designed with **WCAG contrast principles** in mind:
+- Warm, low-glare reading surfaces (`#F6F4ED` Warm Ivory, `#FDFCF8` Reading Paper, `#EFE6D3` Soft Sand, `#181B18` Calm Night).
+- High-contrast text pairings (e.g., `#243B35` on `#F6F4ED`, `#4C635D` on `#F6F4ED`, `#EDF1EC` on `#181B18`, and `#FFFFFF` on `#477C73`).
+- Adjusted the warm action accent from `#C9785D` to `#A45137` for stronger text contrast against white.
+
+## Architecture & Tech Stack
+- **Frontend (`client/`):** React 18, Vite 6, React Router DOM 6, Context API (`AuthContext`, `DocumentContext`, `LanguageContext`, `PreferencesContext`), CSS Design Tokens, Axios, Formik, Yup, Lucide React, `pdfjs-dist`, IndexedDB, Web Speech API.
+- **Backend (`back/`):** Node.js, Express 5, MongoDB Atlas & Mongoose 9, JWT (`jsonwebtoken`), `bcryptjs`, Zod 4, Helmet, CORS, rate limiting, SSRF-protected URL extraction (`axios` + `cheerio`), `@google/genai` (Gemini API).
 
 ## Environment Configuration
+Create `.env` files from the provided `.env.example` templates using your own values (never commit real secrets):
 
-Create `.env` files from the provided `.env.example` templates (never commit real secrets):
+**`back/.env`**
+```env
+PORT=5000
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:5173
+MONGODB_URI=your_mongodb_atlas_uri
+JWT_SECRET=replace_with_a_64_char_hex_secret
+JWT_EXPIRES_IN=7d
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+AI_MAX_INPUT_CHARS=10000
+AI_MAX_OUTPUT_TOKENS=1024
+AI_TIMEOUT_MS=20000
 
-1. `back/.env` (from `back/.env.example`):
-   ```env
-   PORT=5000
-   NODE_ENV=development
-   CORS_ORIGIN=http://localhost:5173
-   MONGODB_URI=mongodb://127.0.0.1:27017/clarity_studio
-   JWT_SECRET=replace_with_a_64_char_hex_secret
-   JWT_EXPIRES_IN=7d
-   GEMINI_API_KEY=replace_with_your_gemini_api_key
-   GEMINI_MODEL=gemini-3.5-flash-lite
-   AI_MAX_INPUT_CHARS=10000
-   AI_MAX_OUTPUT_TOKENS=1024
-   AI_TIMEOUT_MS=20000
-   ```
-2. `client/.env` (optional, from `client/.env.example` — Vite dev/preview proxy already forwards `/api` to `http://localhost:5000`):
-   ```env
-   VITE_API_URL=http://localhost:5000
-   ```
 
-## Installation & Run Commands
+VITE_API_URL=http://localhost:5000/api
 
-From the project root (`final-project/`):
 
-```bash
 # Install dependencies (root, back, and client)
 npm run install:all
 
-# Run both canonical backend (port 5000) and Vite frontend (port 5173)
+# Run both backend (port 5000) and Vite frontend (port 5173)
 npm run dev
-```
 
-Or run individually:
 
-```bash
-# Canonical Backend API (back/)
+# Backend API
 cd back && npm run dev
 
-# Frontend dev server (client/)
+# Frontend dev server
 cd client && npm run dev
 
 # Frontend production build
 cd client && npm run build
-```
-
-## Architecture
-
-- **Frontend (`client/`)**: React 18, Vite 6, React Router DOM 6, Context API, Axios, Formik, Yup, Lucide React, PDF.js (`pdfjs-dist`), IndexedDB + `localStorage` document persistence, and EN/AR RTL support.
-- **Canonical Backend (`back/`)**: Express 5, Mongoose 9, Zod 4, JWT (`jsonwebtoken`), `bcryptjs`, Helmet, CORS, rate limiting, SSRF-protected URL extraction (`axios` + `cheerio`), and `@google/genai` (`POST /api/ai`).
