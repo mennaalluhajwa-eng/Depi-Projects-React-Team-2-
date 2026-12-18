@@ -2,6 +2,8 @@ const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
 const env = require("./config/env");
+const mongoose = require("mongoose");
+const { connectDatabase } = require("./config/db");
 const healthRoutes = require("./routes/health.routes");
 const authRoutes = require("./routes/auth.routes");
 const meRoutes = require("./routes/me.routes");
@@ -27,6 +29,16 @@ app.use(
 app.use(express.json({ limit: "100kb" }));
 
 app.use("/api", healthRoutes);
+app.use(async (req, res, next) => {
+  if (mongoose.connection.readyState !== 1) {
+    try {
+      await connectDatabase();
+    } catch (err) {
+      return next(err);
+    }
+  }
+  next();
+});
 app.use("/api/auth", authRoutes);
 app.use("/api/me", meRoutes);
 app.use("/api/preferences", preferencesRoutes);
