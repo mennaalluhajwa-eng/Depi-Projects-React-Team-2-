@@ -36,7 +36,7 @@ Create `.env` files from the provided `.env.example` templates (never commit rea
 
 ## Installation & Run Commands
 
-From the project root (`d:\clarity-studio`):
+From the project root (`final-project/`):
 
 ```bash
 # Install dependencies (root, back, and client)
