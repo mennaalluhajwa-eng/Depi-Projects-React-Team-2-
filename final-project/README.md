@@ -9,6 +9,16 @@ Instead of forcing every reader to adapt to a rigid, bright white page, Clarity 
 ## Live Demo
 - **Frontend (Web App):** https://clarity-studio-nine.vercel.app
 - **Backend API Health Check:** https://clarity-studio-api.vercel.app/api/health
+- 
+## Screenshots
+<img width="1888" height="916" alt="Screenshot 2026-12-19 000957" src="https://github.com/user-attachments/assets/7b4ebc73-df1b-4e5d-8486-b6233c372434" />
+
+<img width="1906" height="922" alt="Screenshot 2026-12-19 001048" src="https://github.com/user-attachments/assets/f4cf8240-184a-4330-81f9-331060f7e973" />
+
+<img width="1903" height="912" alt="Screenshot 2026-12-19 001142" src="https://github.com/user-attachments/assets/ea7eea5b-fa24-4ba3-8dec-d7af70467b92" />
+
+<img width="1891" height="917" alt="Screenshot 2026-12-19 001222" src="https://github.com/user-attachments/assets/b9bca5c1-bfdd-4ddb-94a9-5bef68203b50" />
+
 
 > **Guest Mode:** Reading Studio customization, themes, color vision modes, focus tools, Arabic-safe Bionic Reading, browser Text-to-Speech, client-side PDF/TXT rendering (`PDF.js` + `IndexedDB`), and EN/AR RTL switching work immediately without creating an account.
 
@@ -57,23 +67,47 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 AI_MAX_INPUT_CHARS=10000
 AI_MAX_OUTPUT_TOKENS=1024
 AI_TIMEOUT_MS=20000
+```
 
-
+**`client/.env`** *(optional in local dev; required in production)*
+```env
 VITE_API_URL=http://localhost:5000/api
+```
 
+## Installation & Run Commands
+From the `final-project/` directory:
 
+```bash
 # Install dependencies (root, back, and client)
 npm run install:all
 
 # Run both backend (port 5000) and Vite frontend (port 5173)
 npm run dev
+```
 
-
+Or run individually:
+```bash
 # Backend API
 cd back && npm run dev
 
 # Frontend dev server
 cd client && npm run dev
 
+# Frontend production build
+cd client && npm run build
+```
+
+## Deployment
+- **Frontend:** Deployed on Vercel with root directory `final-project/client` and `VITE_API_URL` pointing to `<backend-url>/api`.
+- **Backend:** Deployed on Vercel as an Express project with root directory `final-project/back`, `CORS_ORIGIN` set to the frontend origin, `trust proxy` enabled for Vercel's proxy, and lazy MongoDB connection middleware inside `back/src/app.js` for serverless execution.
+
+## Planned Roadmap
+- OCR support for scanned image-only PDFs
+- Expanded automated accessibility & end-to-end tests
+- Optional encrypted cloud document sync
+- Further performance and reading-experience refinements
+
+## Team
+Built by a 5-member team in the **DEPI React Track (Team 2)**.
 # Frontend production build
 cd client && npm run build
